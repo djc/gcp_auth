@@ -116,14 +116,14 @@ impl HttpClient {
 }
 
 /// Returns the bundled `ring` [`CryptoProvider`] backing the TLS configuration.
-#[cfg(feature = "ring")]
+#[cfg(all(feature = "ring", not(feature = "aws-lc-rs")))]
 fn default_provider() -> Result<Arc<CryptoProvider>, Error> {
     #[expect(deprecated)]
     Ok(Arc::new(rustls::crypto::ring::default_provider()))
 }
 
 /// Returns the bundled `aws-lc-rs` [`CryptoProvider`] backing the TLS configuration.
-#[cfg(all(not(feature = "ring"), feature = "aws-lc-rs"))]
+#[cfg(feature = "aws-lc-rs")]
 fn default_provider() -> Result<Arc<CryptoProvider>, Error> {
     Ok(Arc::new(rustls::crypto::aws_lc_rs::default_provider()))
 }
