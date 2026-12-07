@@ -12,7 +12,7 @@ readme = "README.md"
 license = "MIT"
 
 [features]
-default = ["ring"]
+default = ["aws-lc-rs"]
 aws-lc-rs = ["hyper-rustls/aws-lc-rs", "dep:aws-lc-rs"]
 ring = ["hyper-rustls/ring", "dep:ring"]
 webpki-roots = ["hyper-rustls/webpki-roots"]
