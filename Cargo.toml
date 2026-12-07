@@ -1,6 +1,6 @@
 [package]
 name = "gcp_auth"
-version = "0.13.0"
+version = "0.13.1"
 edition = "2021"
 rust-version = "1.85"
 repository = "https://github.com/djc/gcp_auth"
